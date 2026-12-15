@@ -1,9 +1,3 @@
-# /// script
-# requires-python = ">=3.15"
-# dependencies = [
-#     "logfire[agent-sandboxes]>=6.1.0",
-# ]
-# ///
 import asyncio
 
 import logfire

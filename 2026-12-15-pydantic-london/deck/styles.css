@@ -199,3 +199,7 @@
 .slide .cm-headline .cm-open {
   border-left-color: var(--color-muted);
 }
+
+.slide .cm-labels .cm-source {
+  color: #4a9eff;
+}

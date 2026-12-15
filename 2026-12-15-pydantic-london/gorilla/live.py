@@ -1,14 +1,3 @@
-# /// script
-# requires-python = ">=3.15"
-# dependencies = [
-#     "logfire[agent-sandboxes]>=6.1.0",
-#     "numpy>=2.5.5",
-#     "resvg-py>=0.5.0",
-#     "scipy>=1.18.1",
-#     "sounddevice>=0.5.6",
-#     "websockets>=17.4",
-# ]
-# ///
 """Plays the gorilla cartoon live in a browser, while the sandbox is still writing it.
 
 The sandbox runs in a Logfire agent sandbox exactly as in `gorilla.py`. Here each `shape()` and

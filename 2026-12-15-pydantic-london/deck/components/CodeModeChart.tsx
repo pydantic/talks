@@ -35,7 +35,7 @@ export default function CodeModeChart() {
       <div className="cm-plot" dangerouslySetInnerHTML={{ __html: chart.svg }} />
       <div className="cm-labels">
         <span className="muted">
-          {chart.models} models, {chart.generated} · pydantic.dev/models/codemode
+          {chart.models} models, {chart.generated} · <span className="cm-source">pydantic.dev/models/codemode</span>
         </span>
         <span>{chart.x}, log scale →</span>
       </div>

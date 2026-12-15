@@ -4,3 +4,5 @@ __pycache__
 node_modules
 .ruff_cache
 gorilla/gorilla.wav
+gorilla/gorilla.mp4
+gorilla/gorilla.png

@@ -4,6 +4,7 @@ VERSION := 1
 .PHONY: install
 install: ## Install dependencies
 	cd deck && bun install
+	uv sync
 
 .PHONY: dev
 dev: ## Start the dev server with live reload

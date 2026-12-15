@@ -6,6 +6,7 @@ import RunDifferent from "./components/RunDifferent.tsx";
 import SandboxCost from "./components/SandboxCost.tsx";
 import SandboxChecklist from "./components/SandboxChecklist.tsx";
 import { Row, Col } from "./components/Layout.tsx";
+import gorilla from "./assets/gorilla.png";
 
 <Slide layout="title">
 
@@ -167,6 +168,46 @@ while True:
 <Slide tab="demo" layout="statement">
 
 # Demo
+
+</Slide>
+
+<Slide tab="demo" space="tight" id="gorilla">
+
+# Demo: a gorilla, played from a sandbox
+
+<Row align="stretch" gap="1.6rem">
+<Col flex="1 1 54%" className="small-code">
+
+```python
+# runs in the sandbox: it can't make a sound or draw a pixel
+CODE = """
+for n, chord in enumerate(chords):
+    kick('X... ..X. X.X. ....')
+    snare('.... X... .... X...')
+    guitar(chord, 'x... .... x... ....')
+    move('head', rotation=7, duration=2 * step, yoyo=True)
+    await bar()
+"""
+
+# runs on my laptop: the only way out of the sandbox
+functions = {
+    'kick': band.kick, 'snare': band.snare, 'guitar': band.guitar,
+    'shape': stage.shape, 'move': stage.move, 'bar': bar,
+}
+
+async with logfire.agent_sandboxes() as pool, pool.checkout() as session:
+    await session.feed_run(CODE, external_lookup=functions)
+```
+
+</Col>
+<Col flex="1 1 46%">
+
+<img src={gorilla} alt="A low-poly gorilla playing the drums" style={{ width: '100%', borderRadius: '8px', display: 'block' }} />
+
+<p className="caption">Every <code>kick(...)</code>, <code>shape(...)</code> and <code>move(...)</code> is a call back to a trusted function on the host.</p>
+
+</Col>
+</Row>
 
 </Slide>
 

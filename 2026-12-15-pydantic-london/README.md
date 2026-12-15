@@ -28,7 +28,7 @@ Put a Logfire API key with permission to run agent sandboxes in `.env`:
 echo 'LOGFIRE_API_KEY=your-api-key' > .env
 ```
 
-Every script declares its own dependencies, so `uv` installs them on the first run.
+The dependencies are in `pyproject.toml`; `uv sync` installs them, and so does the first `uv run`.
 
 - `make hello`: `hello_world.py`, one line of Python in a sandbox, calling one function on your machine
 - `make gorilla`: `gorilla/live.py`, a cartoon and its soundtrack written as Python that runs in a sandbox, played in a
@@ -36,5 +36,5 @@ Every script declares its own dependencies, so `uv` installs them on the first r
 - `make gorilla-video`: `gorilla/gorilla.py`, the same code rendered to `gorilla/gorilla.mp4` (needs `ffmpeg`)
 - `pydantic_ai_example.py`: a Pydantic AI agent in code mode, with Agent Sandboxes as its sandbox
 
-`gorilla/main.py` is the tune without the cartoon, and `gorilla/agent.py` has a model write the tune.
+`gorilla/main.py` is the tune without the cartoon.
 See [gorilla/README.md](gorilla/README.md).

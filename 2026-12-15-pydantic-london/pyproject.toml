@@ -1,0 +1,23 @@
+[project]
+name = "pydantic-london"
+version = "0.1.0"
+requires-python = ">=3.15"
+dependencies = [
+    "logfire[agent-sandboxes]>=6.1.0",
+    "numpy>=2.5.5",
+    "pydantic-ai-harness[codemode]>=0.77.0",
+    "pydantic-ai-slim[mcp,openai]>=2.77.0",
+    "resvg-py>=0.5.0",
+    "scipy>=1.18.1",
+    "sounddevice>=0.5.6",
+    "websockets>=17.4",
+]
+
+[tool.uv]
+package = false
+
+[tool.ruff]
+line-length = 120
+
+[tool.ruff.format]
+quote-style = "single"
