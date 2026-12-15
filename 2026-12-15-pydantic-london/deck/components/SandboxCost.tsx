@@ -1,20 +1,9 @@
-import type { CSSProperties, ReactNode } from 'react';
+import type { CSSProperties } from 'react';
 
 const mono: CSSProperties = { fontFamily: 'var(--font-mono)' };
 
 const OTHERS = 'var(--accent-secondary)';
 const OURS = 'var(--accent-aqua)';
-
-interface Need {
-  title: string;
-  text: ReactNode;
-}
-
-const NEEDS: Need[] = [
-  { title: 'A new sandbox', text: 'on every agent step' },
-  { title: 'A REPL', text: <>so state survives between <code>run_code</code> calls</> },
-  { title: 'External function calls', text: 'back into your process, in the middle of execution' },
-];
 
 interface Metric {
   label: string;
@@ -73,37 +62,7 @@ function MetricCard({ m }: { m: Metric }) {
 export default function SandboxCost() {
   return (
     <div style={{ display: 'flex', flexDirection: 'column', gap: '1.1rem', marginTop: '0.3rem' }}>
-      <div style={{ display: 'grid', gridTemplateColumns: '0.92fr 1fr 1fr', gap: '1.3rem' }}>
-        <div style={{ display: 'flex', flexDirection: 'column', gap: '0.7rem', paddingTop: '0.2rem' }}>
-          <div style={{ ...mono, color: 'var(--color-muted)', fontSize: '0.8rem', letterSpacing: '0.08em', textTransform: 'uppercase' }}>Code mode needs</div>
-          {NEEDS.map((n, i) => (
-            <div key={n.title} style={{ display: 'flex', gap: '0.8rem', alignItems: 'flex-start' }}>
-              <span
-                style={{
-                  ...mono,
-                  flex: '0 0 auto',
-                  width: '1.7rem',
-                  height: '1.7rem',
-                  borderRadius: '50%',
-                  border: `1.5px solid ${OURS}`,
-                  color: OURS,
-                  fontSize: '0.85rem',
-                  fontWeight: 700,
-                  display: 'flex',
-                  alignItems: 'center',
-                  justifyContent: 'center',
-                  marginTop: '0.1rem',
-                }}
-              >
-                {i + 1}
-              </span>
-              <div style={{ lineHeight: 1.3 }}>
-                <div style={{ color: 'var(--color-heading)', fontWeight: 700, fontSize: '1.2rem' }}>{n.title}</div>
-                <div style={{ fontSize: '1rem' }}>{n.text}</div>
-              </div>
-            </div>
-          ))}
-        </div>
+      <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '1.3rem' }}>
         {METRICS.map((m) => (
           <MetricCard key={m.label} m={m} />
         ))}

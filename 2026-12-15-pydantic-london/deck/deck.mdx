@@ -1,6 +1,8 @@
 import { Slide } from "deckx";
 import AgentTypes from "./components/AgentTypes.tsx";
 import CodeModeChart, { CodeModeHeadline } from "./components/CodeModeChart.tsx";
+import ToolsVsCode from "./components/ToolsVsCode.tsx";
+import RunDifferent from "./components/RunDifferent.tsx";
 import SandboxCost from "./components/SandboxCost.tsx";
 import SandboxChecklist from "./components/SandboxChecklist.tsx";
 import { Row, Col } from "./components/Layout.tsx";
@@ -15,21 +17,19 @@ import { Row, Col } from "./components/Layout.tsx";
 
 </Slide>
 
-<Slide tab="codemode">
+<Slide tab="why">
 
-# Two types of agent
+# Agents do better when they can write and run code
 
-<AgentTypes />
+<ToolsVsCode />
 
-<p style={{ marginTop: 'auto', fontSize: '1.35rem' }}>Until now, every sandbox was designed for developer agents.</p>
-
-<p style={{ fontSize: '1.6rem', fontWeight: 700, color: 'var(--accent)', lineHeight: 1.3 }}>Agent Sandboxes in Pydantic Logfire is for all the other agents, with far lower overheads.</p>
+<p style={{ marginTop: 'auto', fontSize: '1.35rem' }}>Coding agents already work this way: they write code, and run it.</p>
 
 </Slide>
 
-<Slide tab="codemode" id="code-mode">
+<Slide tab="why" id="code-mode">
 
-# Virtually every agent can benefit from code mode
+# Code mode is one example
 
 The model writes one short program that calls your tools, instead of making one tool call per turn.
 
@@ -50,7 +50,7 @@ late = [d for d in details if d.status == 'late']
 
 </Slide>
 
-<Slide tab="codemode" space="tight" id="code-mode-chart">
+<Slide tab="why" space="tight" id="code-mode-chart">
 
 # Code mode: better scores, at a lower cost
 
@@ -60,9 +60,35 @@ late = [d for d in details if d.status == 'late']
 
 </Slide>
 
-<Slide tab="codemode" space="tight">
+<Slide tab="running" layout="statement">
 
-# Until today, sandboxes were too slow and expensive for code mode
+# But how do we run that code?
+
+</Slide>
+
+<Slide tab="running" space="tight">
+
+# It isn't like running normal software
+
+<RunDifferent />
+
+</Slide>
+
+<Slide tab="running">
+
+# Two types of agent
+
+<AgentTypes />
+
+<p style={{ marginTop: 'auto', fontSize: '1.35rem' }}>Almost every sandbox is designed for developer agents.</p>
+
+<p style={{ fontSize: '1.6rem', fontWeight: 700, color: 'var(--accent)', lineHeight: 1.3 }}>Every other agent pays for a whole machine it doesn't need.</p>
+
+</Slide>
+
+<Slide tab="running" space="tight">
+
+# A whole machine for every step is slow and expensive
 
 <SandboxCost />
 
@@ -90,6 +116,16 @@ agent = Agent(
 </div>
 
 <p className="caption" style={{ marginTop: 'auto' }}>One line in Pydantic AI. Any other framework connects with <code>AsyncMontyRemote</code> (Python) or <code>MontyRemote</code> (TypeScript), with a little more wiring.</p>
+
+</Slide>
+
+<Slide tab="sandboxes" space="tight">
+
+# What makes a sandbox?
+
+## A sandbox is more than a runtime
+
+<SandboxChecklist />
 
 </Slide>
 
@@ -125,16 +161,6 @@ while True:
 
 </Col>
 </Row>
-
-</Slide>
-
-<Slide tab="sandboxes" space="tight">
-
-# What makes a sandbox?
-
-## A sandbox is more than a runtime
-
-<SandboxChecklist />
 
 </Slide>
 

@@ -3,7 +3,8 @@ theme = "dark"
 favicon = "assets/favicon.png"
 
 tabs = [
-  { id = "codemode",  label = "Code mode" },
+  { id = "why",       label = "Why code" },
+  { id = "running",   label = "Running it" },
   { id = "sandboxes", label = "Agent Sandboxes" },
   { id = "demo",      label = "Demo" },
 ]
