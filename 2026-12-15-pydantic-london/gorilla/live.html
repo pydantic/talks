@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Monty live</title>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.15/dist/gsap.min.js"></script>
+  <style>
+    html, body { margin: 0; height: 100%; background: #000; overflow: hidden; }
+    body { font: 14px/1.4 ui-monospace, SFMono-Regular, Menlo, monospace; color: #cbd5e1; }
+    svg { display: block; width: 100vw; height: 100vh; }
+    #play {
+      position: fixed; left: 50%; top: 50%; transform: translate(-50%, -50%);
+      padding: 18px 34px; border: 0; border-radius: 999px; cursor: pointer;
+      font: 600 20px system-ui, sans-serif; color: #0f172a; background: #f8fafc;
+      box-shadow: 0 10px 40px #0008;
+    }
+    #play:disabled { opacity: 0.4; cursor: default; }
+    #status { position: fixed; left: 50%; top: calc(50% + 50px); transform: translateX(-50%); }
+    #calls { position: fixed; left: 16px; bottom: 12px; white-space: pre; opacity: 0.75; text-shadow: 0 1px 3px #000; }
+  </style>
+</head>
+<body>
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540"></svg>
+  <button id="play" disabled>▶ play</button>
+  <div id="status">connecting…</div>
+  <div id="calls"></div>
+  <script>
+    // Plays what live.py streams from the sandbox: shapes, GSAP tweens and bars of audio.
+    // Everything is timed by the audio clock: bar audio is scheduled back to back, and each frame
+    // the paused GSAP timeline is moved to wherever the audio has got to, so the two can't drift.
+    const RATE = 44100
+    const LEAD = 0.3 // seconds of audio buffered before the first bar plays
+    const NS = 'http://www.w3.org/2000/svg'
+    const svg = document.querySelector('svg')
+    const button = document.querySelector('#play')
+    const status = document.querySelector('#status')
+    const calls = document.querySelector('#calls')
+
+    let audio, timeline, shapes = {}, start = null, queued = 0, endAt = null, recent = []
+
+    const handlers = {
+      reset({ width, height, background }) {
+        timeline?.kill()
+        timeline = gsap.timeline({ paused: true })
+        shapes = {}
+        start = null
+        queued = 0
+        endAt = null
+        recent = []
+        svg.setAttribute('viewBox', `0 0 ${width} ${height}`)
+        svg.innerHTML = `<rect width="100%" height="100%" fill="${background}"/>`
+      },
+      shape({ id, svg: markup, parent, props }) {
+        const g = document.createElementNS(NS, 'g')
+        g.innerHTML = markup
+        ;(parent ? shapes[parent].g : svg).append(g)
+        const state = { x: 0, y: 0, rotation: 0, scale: 1, scaleX: 1, scaleY: 1, opacity: 1, ...props }
+        shapes[id] = { g, state }
+      },
+      to({ id, at, vars }) {
+        // the sandbox's move() call, as a real GSAP tween; the newest tween on a property wins
+        timeline.to(shapes[id].state, { ...vars, overwrite: 'auto' }, at)
+        show(`to(${id}, ${JSON.stringify(vars).replaceAll('"', '').replaceAll(',', ', ')}, ${at.toFixed(2)})`)
+      },
+      status({ text }) {
+        status.textContent = text
+      },
+      end() {
+        endAt = start + queued / RATE
+      },
+    }
+
+    function playBar(data) {
+      const samples = new Float32Array(data)
+      if (start === null) {
+        // on a sample boundary, so bars join without a click
+        start = Math.ceil((audio.currentTime + LEAD) * RATE) / RATE
+      }
+      let at = start + queued / RATE
+      if (at < audio.currentTime + 0.02) {
+        // the sandbox fell behind: push everything later, sound and picture together
+        const late = Math.ceil((audio.currentTime + 0.05 - at) * RATE) / RATE
+        console.warn(`bar arrived ${late.toFixed(3)}s late`)
+        start += late
+        at += late
+      }
+      const buffer = audio.createBuffer(1, samples.length, RATE)
+      buffer.copyToChannel(samples, 0)
+      const source = audio.createBufferSource()
+      source.buffer = buffer
+      source.connect(audio.destination)
+      source.start(at)
+      queued += samples.length
+    }
+
+    function show(line) {
+      recent = [...recent.slice(-5), line]
+      calls.textContent = recent.join('\n')
+    }
+
+    function frame() {
+      if (timeline && audio) {
+        // the time in the cartoon is how much of the music has come out of the speakers
+        const heard = audio.currentTime - (audio.outputLatency || 0) - (start ?? Infinity)
+        timeline.time(Math.max(0, heard))
+        for (const { g, state: s } of Object.values(shapes)) {
+          g.setAttribute('transform', `translate(${s.x} ${s.y}) rotate(${s.rotation}) scale(${s.scale * s.scaleX} ${s.scale * s.scaleY})`)
+          g.setAttribute('opacity', Math.min(Math.max(s.opacity, 0), 1))
+        }
+        if (endAt !== null && audio.currentTime > endAt) {
+          endAt = null
+          button.hidden = false
+        }
+      }
+      requestAnimationFrame(frame)
+    }
+
+    const ws = new WebSocket(`ws://${location.host}/ws`)
+    ws.binaryType = 'arraybuffer'
+    ws.onopen = () => {
+      status.textContent = ''
+      button.disabled = false
+    }
+    ws.onclose = () => {
+      status.textContent = 'disconnected: restart live.py and reload'
+      button.disabled = true
+    }
+    ws.onmessage = ({ data }) => {
+      if (data instanceof ArrayBuffer) {
+        playBar(data)
+      } else {
+        const message = JSON.parse(data)
+        handlers[message.type](message)
+      }
+    }
+    button.onclick = async () => {
+      // browsers only allow sound to start from a click
+      audio ??= new AudioContext({ sampleRate: RATE })
+      await audio.resume()
+      button.hidden = true
+      ws.send('start')
+    }
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'c') calls.hidden = !calls.hidden
+    })
+    requestAnimationFrame(frame)
+  </script>
+</body>
+</html>
