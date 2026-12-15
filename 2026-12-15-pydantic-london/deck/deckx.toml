@@ -1,0 +1,10 @@
+title = "Agent Sandboxes - Pydantic London, December 2026"
+theme = "dark"
+favicon = "assets/favicon.png"
+
+tabs = [
+  { id = "why",       label = "Why code" },
+  { id = "running",   label = "Running it" },
+  { id = "sandboxes", label = "Agent Sandboxes" },
+  { id = "demo",      label = "Demo" },
+]

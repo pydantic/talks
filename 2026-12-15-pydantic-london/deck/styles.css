@@ -1,0 +1,205 @@
+:root {
+  --bg-slide: #15101a;
+  --bg-light: #faf6f2;
+  --surface: #241a2e;
+
+  --color-heading: #f5eef8;
+  --color-text: rgba(245, 238, 248, 0.82);
+  --color-heading-light: #1a0e22;
+  --color-text-light: #2d1f3a;
+  --color-muted: #8a7d95;
+
+  --accent: #e520a8;
+  --accent-secondary: #ff8a4c;
+  --accent-tertiary: #b388ff;
+  --accent-aqua: #4ad7c5;
+}
+
+.slide pre {
+  flex-shrink: 0;
+}
+
+.slide .small-code pre {
+  font-size: 0.66rem;
+  padding: 0.9em 1em;
+}
+
+.slide .muted {
+  color: var(--color-muted);
+}
+
+.slide .caption {
+  color: var(--color-muted);
+  font-size: 0.95rem;
+  margin-top: 0.4rem;
+}
+
+@media print {
+  div {
+    box-shadow: none !important;
+  }
+}
+
+.slide .medium-code pre {
+  font-size: 0.82rem;
+  padding: 0.8em 1em;
+  line-height: 1.45;
+}
+
+/* Slide 5: highlight the `capabilities=[CodeMode(...)]` line (line 7 of the block). */
+.slide#one-line pre code .line {
+  opacity: 0.55;
+}
+
+.slide#one-line pre code .line:nth-child(7) {
+  opacity: 1;
+  display: inline-block;
+  width: calc(100% + 2em);
+  margin: 0.15em -1em;
+  padding: 0.2em 1em;
+  background: color-mix(in srgb, var(--accent) 18%, transparent);
+  box-shadow: inset 3px 0 0 var(--accent);
+  border-radius: 4px;
+  font-weight: 700;
+}
+
+/* Slide 3: slightly larger code. */
+.slide#code-mode .medium-code pre {
+  font-size: 0.96rem;
+}
+
+/* The code mode chart: the SVG is drawn by the model registry's site code, which styles it with these classes. */
+.slide .cm-chart {
+  display: flex;
+  flex-direction: column;
+  margin-top: 0.2rem;
+}
+
+.slide .cm-legend {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.15rem 0.85rem;
+  font-size: 0.78rem;
+  color: var(--color-text);
+}
+
+.slide .cm-legend span {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  white-space: nowrap;
+}
+
+.slide .cm-legend i {
+  width: 0.6rem;
+  height: 0.6rem;
+  border-radius: 50%;
+}
+
+.slide .cm-legend .cm-key {
+  display: none;
+}
+
+.slide .cm-labels {
+  display: flex;
+  justify-content: space-between;
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  color: var(--color-muted);
+  margin: 0.3rem 0 0.1rem;
+}
+
+.slide .cm-plot svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+
+.slide .cm-plot a {
+  text-decoration: none;
+  border: 0;
+}
+
+.cm-plot .grid {
+  stroke: rgba(255, 255, 255, 0.1);
+  stroke-width: 1;
+}
+
+.cm-plot .tick {
+  font: 11px var(--font-mono);
+  fill: var(--color-muted);
+}
+
+.cm-plot .zone {
+  font: 11px var(--font-mono);
+  fill: var(--color-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+
+.cm-plot .pt circle {
+  stroke: var(--bg-slide);
+  stroke-width: 2;
+}
+
+.cm-plot .pt text {
+  font: 500 12px var(--font-body);
+  fill: var(--color-heading);
+  paint-order: stroke;
+  stroke: var(--bg-slide);
+  stroke-width: 4px;
+  stroke-linejoin: round;
+}
+
+.cm-plot .pt .lead {
+  stroke: var(--color-muted);
+  stroke-width: 1px;
+}
+
+.cm-plot .cm-arrow {
+  stroke-width: 1.75;
+  stroke-linecap: round;
+  opacity: 0.9;
+}
+
+.cm-plot .cm-pt {
+  fill: var(--bg-slide);
+  stroke-width: 2.5;
+}
+
+.slide .cm-headline {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 0.8rem;
+  margin-top: auto;
+}
+
+.slide .cm-headline div {
+  display: flex;
+  flex-direction: column;
+  border-left: 3px solid var(--accent);
+  padding-left: 0.7rem;
+  line-height: 1.25;
+}
+
+.slide .cm-headline b {
+  color: var(--color-heading);
+  font-size: 1.45rem;
+  font-weight: 800;
+  letter-spacing: -0.01em;
+  white-space: nowrap;
+}
+
+.slide .cm-headline span {
+  font-size: 0.78rem;
+}
+
+.slide .cm-headline .cm-open {
+  border-left-color: var(--color-muted);
+}
+
+.slide .cm-labels .cm-source {
+  color: #4a9eff;
+}

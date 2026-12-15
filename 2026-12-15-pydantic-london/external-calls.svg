@@ -1,0 +1,130 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 930" width="1280" height="930">
+  <defs>
+    <pattern id="dots" width="22" height="22" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="1.2" fill="#e2e8f0"/>
+    </pattern>
+    <filter id="shadow" x="-20%" y="-40%" width="140%" height="180%">
+      <feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#0f172a" flood-opacity="0.08"/>
+    </filter>
+    <linearGradient id="to-host" gradientUnits="userSpaceOnUse" x1="1000" y1="0" x2="380" y2="0">
+      <stop offset="0" stop-color="#c026d3"/><stop offset="1" stop-color="#2563eb"/>
+    </linearGradient>
+    <linearGradient id="to-worker" gradientUnits="userSpaceOnUse" x1="380" y1="0" x2="1000" y2="0">
+      <stop offset="0" stop-color="#2563eb"/><stop offset="1" stop-color="#c026d3"/>
+    </linearGradient>
+    <linearGradient id="host-bar" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#60a5fa"/><stop offset="1" stop-color="#2563eb"/>
+    </linearGradient>
+    <linearGradient id="worker-bar" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#e879f9"/><stop offset="1" stop-color="#c026d3"/>
+    </linearGradient>
+    <marker id="head-host" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0 0 10 5 0 10 3 5z" fill="#2563eb"/>
+    </marker>
+    <marker id="head-worker" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0 0 10 5 0 10 3 5z" fill="#c026d3"/>
+    </marker>
+    <marker id="head-slate" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0 0 10 5 0 10 3 5z" fill="#94a3b8"/>
+    </marker>
+    <marker id="head-return" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0 0 10 5 0 10 3 5z" fill="#475569"/>
+    </marker>
+    <style>
+      text { font-family: Inter, system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif; }
+      .code { font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; white-space: pre; }
+      .note { font-size: 14px; fill: #64748b; }
+      .call { stroke: url(#to-host); stroke-width: 2.5; stroke-linecap: round; marker-end: url(#head-host); }
+      .feed { stroke: url(#to-worker); stroke-width: 2.5; stroke-linecap: round; marker-end: url(#head-worker); }
+      .return { stroke: #475569; stroke-width: 2; stroke-dasharray: 6 5; stroke-linecap: round; marker-end: url(#head-return); }
+      .stdout { stroke: #94a3b8; stroke-width: 1.5; marker-end: url(#head-slate); }
+    </style>
+  </defs>
+
+  <rect width="100%" height="100%" fill="#f8fafc"/>
+  <rect width="100%" height="100%" fill="url(#dots)"/>
+
+  <line x1="380" y1="116" x2="380" y2="860" stroke="#2563eb" stroke-opacity="0.18" stroke-width="2"/>
+  <line x1="1000" y1="116" x2="1000" y2="860" stroke="#c026d3" stroke-opacity="0.18" stroke-width="2"/>
+  
+  <g filter="url(#shadow)">
+    <rect x="230" y="36" width="300" height="80" rx="18" fill="#fff" stroke="#e2e8f0"/>
+  </g>
+  <rect x="252" y="54" width="44" height="44" rx="12" fill="#dbeafe"/>
+  <g transform="translate(263 65)" fill="none" stroke="#2563eb" stroke-width="2"
+     stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="18" height="13" rx="2"/><path d="M0 20h22"/></g>
+  <text x="310" y="73" font-size="22" font-weight="700" fill="#0f172a">Host</text>
+  <text x="310" y="96" font-size="14" fill="#64748b">your laptop · main.py</text>
+  
+  <g filter="url(#shadow)">
+    <rect x="850" y="36" width="300" height="80" rx="18" fill="#fff" stroke="#e2e8f0"/>
+  </g>
+  <rect x="872" y="54" width="44" height="44" rx="12" fill="#fae8ff"/>
+  <g transform="translate(883 65)" fill="none" stroke="#c026d3" stroke-width="2"
+     stroke-linecap="round" stroke-linejoin="round"><path d="M11 1 21 6v10l-10 5L1 16V6z"/><path d="M1 6l10 5 10-5M11 11v10"/></g>
+  <text x="930" y="73" font-size="22" font-weight="700" fill="#0f172a">Worker</text>
+  <text x="930" y="96" font-size="14" fill="#64748b">agent sandbox · Monty</text>
+
+  <!-- everything below travels over one connection -->
+  <line x1="530" y1="76" x2="850" y2="76" stroke="url(#to-worker)" stroke-width="2"
+        stroke-dasharray="2 6" stroke-linecap="round"/>
+  <circle cx="530" cy="76" r="4" fill="#2563eb"/>
+  <circle cx="850" cy="76" r="4" fill="#c026d3"/>
+  <rect x="613.3" y="62.5" width="153.4" height="27" rx="13.5" fill="#fff" stroke="#e2e8f0" filter="url(#shadow)"/><text class="code" x="690.0" y="80.9" font-size="14" fill="#0f172a" text-anchor="middle" font-weight="600">gRPC connection</text>
+
+    <line class="feed" x1="386" y1="150" x2="992" y2="180"/>
+  <rect x="490.5" y="151.0" width="399.1" height="28" rx="14.0" fill="#fff" stroke="#e2e8f0" filter="url(#shadow)"/><text class="code" x="690.0" y="170.2" font-size="15" fill="#0f172a" text-anchor="middle">feed_run(CODE, external_lookup=functions)</text>
+  <text class="note" x="1022" y="185" text-anchor="start">starts running CODE</text>
+  <line class="stdout" x1="994" y1="214" x2="388" y2="244"/>
+  <rect x="590.5" y="215.0" width="198.9" height="28" rx="14.0" fill="#fff" stroke="#e2e8f0" filter="url(#shadow)"/><text class="code" x="690.0" y="234.2" font-size="15" fill="#64748b" text-anchor="middle">print('bar  1  Dm')</text>
+  <text class="note" x="358" y="249" text-anchor="end">stdout</text>
+  <line class="call" x1="994" y1="258" x2="388" y2="288"/>
+  <rect x="374" y="288" width="12" height="14" rx="6" fill="url(#host-bar)"/>
+  <line class="return" x1="386" y1="302" x2="992" y2="332"/>
+  <rect x="636.0" y="259.0" width="107.9" height="28" rx="14.0" fill="#fff" stroke="#e2e8f0" filter="url(#shadow)"/><text class="code" x="690.0" y="278.2" font-size="15" fill="#0f172a" text-anchor="middle">pad('Dm')</text>
+  <rect x="629.7" y="304.0" width="120.6" height="26" rx="13.0" fill="#fff" stroke="#e2e8f0" filter="url(#shadow)"/><text class="code" x="690.0" y="321.6" font-size="13" fill="#475569" text-anchor="middle">return value</text>
+  <text class="note" x="358" y="300.0" text-anchor="end">synth chord into the bar</text>
+  <text class="note" x="1022" y="291.0" text-anchor="start">paused, waiting for</text>
+  <text class="note" x="1022" y="311.0" text-anchor="start">the host to return</text>
+  <text class="note" x="1022" y="357.0" text-anchor="start">runs on to the next call</text>
+  <line class="call" x1="994" y1="372" x2="388" y2="402"/>
+  <rect x="374" y="402" width="12" height="14" rx="6" fill="url(#host-bar)"/>
+  <line class="return" x1="386" y1="416" x2="992" y2="446"/>
+  <rect x="554.1" y="373.0" width="271.7" height="28" rx="14.0" fill="#fff" stroke="#e2e8f0" filter="url(#shadow)"/><text class="code" x="690.0" y="392.2" font-size="15" fill="#0f172a" text-anchor="middle">kick('x... .... ..x. ....')</text>
+  <rect x="629.7" y="418.0" width="120.6" height="26" rx="13.0" fill="#fff" stroke="#e2e8f0" filter="url(#shadow)"/><text class="code" x="690.0" y="435.6" font-size="13" fill="#475569" text-anchor="middle">return value</text>
+  <text class="note" x="358" y="414.0" text-anchor="end">kick drum into the bar</text>
+  <line class="call" x1="994" y1="486" x2="388" y2="516"/>
+  <rect x="374" y="516" width="12" height="14" rx="6" fill="url(#host-bar)"/>
+  <line class="return" x1="386" y1="530" x2="992" y2="560"/>
+  <rect x="558.7" y="487.0" width="262.6" height="28" rx="14.0" fill="#fff" stroke="#e2e8f0" filter="url(#shadow)"/><text class="code" x="690.0" y="506.2" font-size="15" fill="#0f172a" text-anchor="middle">hat('x.x. x.x. x.x. x.xx')</text>
+  <rect x="629.7" y="532.0" width="120.6" height="26" rx="13.0" fill="#fff" stroke="#e2e8f0" filter="url(#shadow)"/><text class="code" x="690.0" y="549.5" font-size="13" fill="#475569" text-anchor="middle">return value</text>
+  <text class="note" x="358" y="528.0" text-anchor="end">hi-hat into the bar</text>
+  <line class="call" x1="994" y1="600" x2="388" y2="630"/>
+  <rect x="374" y="630" width="12" height="56" rx="6" fill="url(#host-bar)"/>
+  <line class="return" x1="386" y1="686" x2="992" y2="716"/>
+  <rect x="627.0" y="601.0" width="126.1" height="28" rx="14.0" fill="#fff" stroke="#e2e8f0" filter="url(#shadow)"/><text class="code" x="690.0" y="620.2" font-size="15" fill="#0f172a" text-anchor="middle">await bar()</text>
+  <rect x="629.7" y="688.0" width="120.6" height="26" rx="13.0" fill="#fff" stroke="#e2e8f0" filter="url(#shadow)"/><text class="code" x="690.0" y="705.5" font-size="13" fill="#475569" text-anchor="middle">return value</text>
+  <text class="note" x="358" y="654.0" text-anchor="end">sends the bar to the speakers,</text>
+  <text class="note" x="358" y="674.0" text-anchor="end">waits until it is nearly played</text>
+  <text class="note" x="1022" y="765" font-style="italic">… 10 more bars</text>
+  <line class="return" x1="994" y1="800" x2="388" y2="830"/>
+  <rect x="629.7" y="802.0" width="120.6" height="26" rx="13.0" fill="#fff" stroke="#e2e8f0" filter="url(#shadow)"/><text class="code" x="690.0" y="819.5" font-size="13" fill="#475569" text-anchor="middle">return value</text>
+  <text class="note" x="358" y="835" text-anchor="end">feed_run() returns</text>
+  <rect x="994" y="180" width="12" height="78" rx="6" fill="url(#worker-bar)"/>
+  <rect x="994" y="332" width="12" height="40" rx="6" fill="url(#worker-bar)"/>
+  <rect x="994" y="446" width="12" height="40" rx="6" fill="url(#worker-bar)"/>
+  <rect x="994" y="560" width="12" height="40" rx="6" fill="url(#worker-bar)"/>
+  <rect x="994" y="716" width="12" height="84" rx="6" fill="url(#worker-bar)"/>
+
+  <g transform="translate(360.0 894)">
+    <line class="call" x1="0" y1="0" x2="44" y2="0"/>
+    <text class="note" x="56" y="5">host function call</text>
+    <line class="return" x1="200" y1="0" x2="244" y2="0"/>
+    <text class="note" x="256" y="5">return value</text>
+    <line class="stdout" x1="370" y1="0" x2="414" y2="0"/>
+    <text class="note" x="426" y="5">printed output</text>
+    <rect x="550" y="-9" width="12" height="18" rx="6" fill="url(#worker-bar)"/>
+    <rect x="566" y="-9" width="12" height="18" rx="6" fill="url(#host-bar)"/>
+    <text class="note" x="590" y="5">running</text>
+  </g>
+</svg>
