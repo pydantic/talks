@@ -5,7 +5,7 @@ from pydantic_ai import Agent
 from pydantic_ai.mcp import MCPToolset
 from pydantic_ai_harness import CodeMode
 
-logfire.configure(service_name='pydantic-ai-example')
+logfire.configure(service_name='pydantic-ai-example', scrubbing=False)
 logfire.instrument_pydantic_ai()
 
 # the same Logfire API key runs the sandboxes and pays for inference through Pydantic AI Gateway
