@@ -8,6 +8,7 @@ dependencies = [
     "pydantic-ai-harness[codemode]>=0.77.0",
     "pydantic-ai-slim[mcp,openai]>=2.77.0",
     "resvg-py>=0.5.0",
+    "rich>=14",
     "scipy>=1.18.1",
     "sounddevice>=0.5.6",
     "websockets>=17.4",
